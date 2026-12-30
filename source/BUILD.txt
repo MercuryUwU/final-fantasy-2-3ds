@@ -1,0 +1,41 @@
+Final Fantasy II for 3DS: how to build it
+==========================================
+You need your own ROM: Final Fantasy II (USA) version 1.1, 1 MB without a header,
+SHA-1 41a74eb369a7a91815529ef99ab1b20e2bdf3e26. The ROM and everything made from it stay on your
+computer; nothing of it is in this repository.
+
+Tools
+- devkitPro with devkitARM, libctru, citro3d and citro2d in /opt/devkitpro (package group 3ds-dev)
+- makerom (github.com/3DSGuy/Project_CTR) and bannertool in your PATH
+- Python 3 and bash (Linux, macOS or WSL)
+- opendsp/ holds a built copy of OpenDSP, linked for consoles without a dumped DSP firmware
+
+3DS build, from this folder
+  bash platform/build_3ds.sh ff2 /path/to/your/ff2.sfc /tmp/out
+gives /tmp/out/FinalFantasyII.3dsx and .cia. The first build takes a few minutes.
+
+What it does
+1. tools/recomp.py translates the game's 65816 code to C. games/ff2/entries.txt lists the
+   addresses where code starts. Code that is not listed still runs, in a slower interpreter that
+   tools/ops65816.py makes from the same instruction table.
+2. Everything is compiled with the runtime (runtime/): memory map, picture, sound, saves, bottom
+   screen. Names, faces and maps on the bottom screen are read from the player's ROM while playing.
+
+PC test build (Linux, gcc)
+  PANEL=games/ff2/panel.c bash tools/build_host.sh ff2.sfc /tmp/rc /tmp/ff2 games/ff2/entries.txt
+  mkdir /tmp/shots; /tmp/ff2 ff2.sfc 3000 -shot 300 /tmp/shots -check
+"-check" compares each picture line with a slower reference renderer. See runtime/main_host.c for
+the other options (button scripts, save states, sound).
+
+The guide
+  games/ff2/guide.h holds the story's goals in our own words. Maps, doors and walking rules are read
+  from the player's ROM while playing, and the way is searched from them.
+  test/ff2_guide.c checks that every goal has a way. test/ff2_bot.c is a test player that follows
+  the guide: use PANEL=test/ff2_bot.c in the PC test build above and start it with "-bot".
+
+Folders
+  runtime/      the part that is the same for every SNES game (lakesnes/ is from LakeSnes, MIT)
+  tools/        the translator, the font maker, helpers
+  platform/     3DS build script and .cia template
+  games/ff2/    this game: bottom screen (panel.c), guide, menu art
+  test/         tests of the processor and comparisons with other emulators
