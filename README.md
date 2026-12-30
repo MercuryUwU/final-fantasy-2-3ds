@@ -16,7 +16,7 @@ Donations are very much appreciated, but never required: ☕ [ko-fi.com/mercuryu
 
 ## Download
 
-- [Download 1.0 (.zip)](downloads/FinalFantasyII-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
+- [Download 1.0 (.zip)](https://github.com/MercuryUwU/final-fantasy-2-3ds/raw/main/downloads/FinalFantasyII-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
   SHA-256 `ee8fa530a2ffc580cc871d08f10a588a7f6288ac7982e7fb6fabc9ab3faacf98`
 
 **No ROM is included.** You need your own copy: Final Fantasy II (USA) version 1.1, 1 MB, SHA-1 `41a74eb369a7a91815529ef99ab1b20e2bdf3e26`.
